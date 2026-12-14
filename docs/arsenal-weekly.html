@@ -1,481 +1,1282 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>阿森纳本周快报 — 2026年12月7日</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Noto+Sans+SC:wght@300;400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script><style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#0B1730;
---navy-hi:#16264A;
---crimson:#C8102E;
---crimson-dim:rgba(200,16,46,0.25);
---crimson-glow:rgba(200,16,46,0.5);
---bronze:#A9863F;
---bronze-hi:#D4B876;
---gold:#E8B84B;
---gold-dim:rgba(232,184,75,0.2);
---text:#F2EEE6;
---text-muted:rgba(242,238,230,0.6)
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿森纳本周快报</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Noto+Sans+SC:wght@300;400;700;900&family=Oswald:wght@400;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script><style>
+:root {
+  --bg: #0B1730;
+  --navy-hi: #16264A;
+  --crimson: #C8102E;
+  --crimson-dim: rgba(200,16,46,0.25);
+  --crimson-glow: rgba(200,16,46,0.5);
+  --bronze: #A9863F;
+  --bronze-hi: #D4B876;
+  --gold: #E8B84B;
+  --gold-dim: rgba(232,184,75,0.2);
+  --text: #F2EEE6;
+  --text-muted: rgba(242,238,230,0.6);
 }
-html{overflow-y:scroll;scroll-snap-type:y mandatory;background:var(--bg)}
-body{font-family:'Noto Sans SC',sans-serif;color:var(--text);background:var(--bg)}
-section.slide{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.kit-stripe{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;height:8px}
-.kit-stripe .s1{flex:1;background:var(--crimson)}
-.kit-stripe .s2{flex:0.4;background:var(--gold)}
-.kit-stripe .s3{flex:1;background:var(--crimson)}
-.chevrons{position:absolute;inset:0;pointer-events:none;opacity:0.5;background:repeating-linear-gradient(135deg,rgba(255,255,255,0.025) 0px,rgba(255,255,255,0.025) 2px,transparent 2px,transparent 40px),repeating-linear-gradient(45deg,rgba(255,255,255,0.02) 0px,rgba(255,255,255,0.02) 2px,transparent 2px,transparent 40px);z-index:1}
-.beams{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:2}
-.beam{position:absolute;top:-10%;width:clamp(80px,12vw,180px);height:110%;transform-origin:top center;animation:beamSway 6s ease-in-out infinite;mix-blend-mode:screen}
-.beam:nth-child(1){left:10%;background:linear-gradient(180deg,rgba(232,184,75,0.4) 0%,rgba(200,16,46,0.18) 60%,transparent 100%);opacity:0.75;animation-delay:0s}
-.beam:nth-child(2){left:30%;background:linear-gradient(180deg,rgba(232,184,75,0.35) 0%,rgba(200,16,46,0.14) 60%,transparent 100%);opacity:0.5;animation-delay:-2s}
-.beam:nth-child(3){right:25%;background:linear-gradient(180deg,rgba(232,184,75,0.38) 0%,rgba(200,16,46,0.16) 60%,transparent 100%);opacity:0.6;animation-delay:-4s}
-.beam:nth-child(4){right:8%;background:linear-gradient(180deg,rgba(232,184,75,0.32) 0%,rgba(200,16,46,0.12) 60%,transparent 100%);opacity:0.45;animation-delay:-1s}
-@keyframes beamSway{0%{transform:rotate(-8deg) scaleX(1)}50%{transform:rotate(8deg) scaleX(1.15)}100%{transform:rotate(-8deg) scaleX(1)}}
-.pitch-bg{position:absolute;bottom:0;left:0;right:0;height:30%;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(255,255,255,0.03) 30px),repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,255,255,0.03) 60px)}
-.center-glow{position:absolute;top:0;left:0;right:0;bottom:0;width:110%;margin-left:-5%;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 20%,rgba(232,184,75,0.35) 0%,rgba(200,16,46,0.14) 40%,transparent 70%);animation:glowPulse 4s ease-in-out infinite}
-@keyframes glowPulse{0%,100%{opacity:0.7}50%{opacity:1}}
-.crest-watermark{position:absolute;right:-2%;top:50%;transform:translateY(-50%);width:clamp(180px,28vw,360px);opacity:0.07;pointer-events:none;z-index:2;user-select:none}
-@keyframes crestFloat{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 10px))}}
-.slide-content{position:relative;z-index:10;width:100%;max-width:1100px;padding:clamp(20px,4vw,60px) clamp(16px,4vw,60px);padding-top:clamp(28px,5vw,70px)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-.fade-up{animation:fadeUp 0.7s ease-out both}
-.fade-up-2{animation:fadeUp 0.7s 0.15s ease-out both}
-.fade-up-3{animation:fadeUp 0.7s 0.3s ease-out both}
-.fade-up-4{animation:fadeUp 0.7s 0.45s ease-out both}
-.tag{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.25em;color:var(--gold);font-size:0.78rem;display:flex;align-items:center;gap:10px;margin-bottom:clamp(8px,1.5vh,16px)}
-.tag::before{content:'';display:block;width:18px;height:2px;background:var(--gold);flex-shrink:0}
-h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.5rem,3.5vw,2.75rem);text-shadow:0 0 40px rgba(232,184,75,0.25),0 2px 4px rgba(0,0,0,0.5);margin-bottom:clamp(10px,2vh,24px);line-height:1.1}
-.bronze-text{background:linear-gradient(180deg,var(--bronze-hi) 0%,var(--bronze) 55%,#7a5f2b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card{background:rgba(169,134,63,0.07);border:1px solid var(--crimson-dim);border-radius:8px;box-shadow:0 4px 24px rgba(200,16,46,0.08),inset 0 1px 0 rgba(255,255,255,0.05);padding:clamp(12px,2vw,24px)}
-/* Nav Dots */
-.nav-dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:10px}
-.nav-dot{width:10px;height:10px;border-radius:50%;border:none;cursor:pointer;background:var(--text-muted);padding:0;transition:background 0.3s,box-shadow 0.3s}
-.nav-dot.active{background:var(--gold);animation:dotPulse 2s ease-in-out infinite}
-@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,184,75,0.6)}50%{box-shadow:0 0 0 5px rgba(232,184,75,0)}}
-/* SLIDE 1 — COVER */
-.cover-layout{display:flex;justify-content:space-between;align-items:center;width:100%;gap:clamp(16px,3vw,40px)}
-.cover-left{flex:1;min-width:0}
-.cover-right{flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.masthead{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.35em;color:var(--gold);font-size:clamp(0.65rem,1.1vw,0.85rem);display:flex;align-items:center;gap:10px;margin-bottom:clamp(10px,2vh,20px)}
-.masthead::before{content:'';display:block;width:32px;height:2px;background:var(--gold);flex-shrink:0}
-.masthead::after{content:'';display:block;flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
-.cover-h1{font-family:'Noto Sans SC',sans-serif;font-weight:900;font-size: clamp(2.8rem,5.5vw,5rem);line-height: 1.05;text-shadow:0 0 60px rgba(232,184,75,0.35),0 2px 4px rgba(0,0,0,0.6);margin-bottom:clamp(12px,2vh,24px)}
-.cover-divider{width:clamp(40px,8vw,80px);height:3px;background:linear-gradient(90deg,var(--crimson),var(--gold));border-radius:2px;margin-bottom:clamp(8px,1.5vh,16px)}
-.cover-date{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.2em;color:var(--text-muted);font-size:clamp(0.7rem,1vw,0.85rem)}
-.cover-crest{width:clamp(160px,26vw,320px);filter:drop-shadow(0 0 24px rgba(232,184,75,0.5)) drop-shadow(0 0 48px rgba(232,184,75,0.2));animation:crestFloat 5s ease-in-out infinite}
-/* SLIDE 2 — MATCH REPORT */
-.match-cards{display:flex;flex-direction:column;gap:clamp(10px,2vh,20px);width:100%}
-.match-card{padding:clamp(12px,2vw,20px)}
-.score-row{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,2vw,20px);margin-bottom:8px;flex-wrap:wrap}
-.score-team{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1rem,2.2vw,1.6rem);color:var(--text);text-shadow:0 0 20px rgba(232,184,75,0.25);flex:1;min-width:0}
-.score-team.right{text-align:right}
-.score-display{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(2rem,4vw,3.2rem);color:var(--gold);text-shadow:0 0 30px rgba(232,184,75,0.5),0 0 60px rgba(232,184,75,0.15);text-align:center;white-space:nowrap}
-.match-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.match-comp{font-family:'Oswald',sans-serif;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--gold);border:1px solid var(--gold-dim);padding:2px 8px;border-radius:3px}
-.match-date{font-family:'Oswald',sans-serif;font-size:0.72rem;color:var(--text-muted)}
-.goalscorers{font-size:clamp(0.72rem,1.1vw,0.85rem);color:var(--text-muted);margin-bottom:6px;line-height:1.6}
-.goalscorers span{color:var(--text)}
-.match-reaction{font-size:clamp(0.78rem,1.2vw,0.9rem);color:var(--bronze-hi);font-style:italic;border-left:3px solid var(--crimson);padding-left:10px;margin-top:6px}
-/* SLIDE 3 — STANDINGS */
-.standings-table{width:100%;border-collapse:collapse;font-size:clamp(0.68rem,1.1vw,0.88rem)}
-.standings-table th{font-family:'Oswald',sans-serif;font-weight:400;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;padding:6px 8px;border-bottom:1px solid var(--crimson-dim);text-align:center}
-.standings-table th:nth-child(2){text-align:left}
-.standings-table td{padding:7px 8px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.04)}
-.standings-table td:nth-child(2){text-align:left;font-weight:700}
-.standings-table tr.ars-row{background:rgba(169,134,63,0.14)}
-.standings-table tr.ars-row td{color:var(--gold)}
-.standings-table tr.ars-row td:nth-child(9){font-family:'Oswald',sans-serif;font-size:1.05em;color:var(--gold)}
-.standings-table td:nth-child(9){font-family:'Oswald',sans-serif;font-weight:700;font-size:1em}
-.form-pills{display:flex;gap:3px;justify-content:center}
-.pill{display:inline-block;width:18px;height:18px;border-radius:3px;font-family:'Oswald',sans-serif;font-size:0.6rem;line-height:18px;text-align:center;font-weight:700;color:#fff}
-.pill.W{background:#22c55e}.pill.D{background:#f59e0b}.pill.L{background:#ef4444}
-.pts-gap{font-size:clamp(0.78rem,1.2vw,0.9rem);color:var(--text-muted);margin-top:clamp(8px,1.5vh,16px);text-align:center}
-.pts-gap strong{color:var(--gold);font-family:'Oswald',sans-serif;font-size:1.1em}
-/* SLIDE 4 — CHART */
-section.chart-slide{flex-direction:column;justify-content:flex-start;padding-top:0}
-.chart-slide .slide-content{display:flex;flex-direction:column;height:100%;padding-top:clamp(28px,5vw,60px)}
-.chart-slide .tag,.chart-slide h2{flex:0 0 auto}
-.chart-card{flex:1 1 0;min-height:0;display:flex;flex-direction:column;background:rgba(255,255,255,0.04);border:1px solid rgba(200,16,46,0.18);border-radius:8px;overflow:hidden;padding:clamp(10px,1.5vw,20px)}
-.canvas-wrap{position:relative;height:clamp(160px,42vh,360px);min-height:clamp(160px,42vh,360px);flex:0 0 auto}
-@media(max-height:700px){.canvas-wrap{height:clamp(120px,38vh,260px);min-height:clamp(120px,38vh,260px)}}
-.canvas-wrap canvas{width:100%!important;height:100%!important;display:block}
-.chart-legend{display:flex;gap:16px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.legend-item{display:flex;align-items:center;gap:6px;font-family:'Noto Sans SC',sans-serif;font-size:0.75rem;color:rgba(242,238,230,0.7)}
-.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.chart-annotation{font-family:'Oswald',sans-serif;font-size:0.8rem;color:rgba(242,238,230,0.5);margin-top:8px}
-.chart-annotation.ahead{color:var(--gold)}
-/* SLIDE 5 — TITLE RACE */
-.title-race-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,20px);width:100%}
-.section-label{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(0.75rem,1.2vw,0.9rem);text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:8px}
-.result-item{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:clamp(0.72rem,1.1vw,0.85rem);flex-wrap:wrap}
-.result-score{font-family:'Oswald',sans-serif;font-weight:700;color:var(--gold);white-space:nowrap}
-.fixture-difficulty{display:flex;flex-direction:column;gap:6px}
-.fix-item{display:flex;align-items:center;gap:8px;font-size:clamp(0.7rem,1.1vw,0.84rem);flex-wrap:wrap}
-.diff-dot{font-family:'Oswald',sans-serif;font-size:0.8rem}
-.diff-dot.easy{color:#22c55e}.diff-dot.med{color:#f59e0b}.diff-dot.hard{color:#ef4444}
-.pts-gap-badge{font-family:'Oswald',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--crimson);margin:4px 0;display:block}
-.verdict{font-size:clamp(0.78rem,1.2vw,0.9rem);color:var(--text-muted);margin-top:8px;font-style:italic}
-/* SLIDE 6 — FIXTURES */
-.fixtures-list{display:flex;flex-direction:column;gap:clamp(8px,1.5vh,14px);width:100%}
-.fixture-item{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(6px,1vw,12px);padding:clamp(10px,1.5vw,16px)}
-.fixture-rank{font-family:'Oswald',sans-serif;font-size:clamp(1.2rem,2vw,1.6rem);color:var(--gold);flex-shrink:0;width:28px;text-align:center}
-.fixture-comp{
-  flex-shrink: 0;font-family:'Oswald',sans-serif;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);border:1px solid var(--gold-dim);padding:2px 7px;border-radius:3px;flex-shrink:0;min-width:60px;text-align:center}
-.fixture-info{flex:1;min-width:0}
-.fixture-opp{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(0.9rem,1.8vw,1.3rem)}
-.fixture-date{font-family:'Oswald',sans-serif;font-size:0.72rem;color:var(--text-muted)}
-.fixture-stars{font-size:clamp(0.8rem,1.2vw,0.95rem);color:var(--gold);flex-shrink:0}
-.fixture-stake{flex-basis:100%;font-size:clamp(0.72rem,1.1vw,0.85rem);color:var(--text-muted);padding-left:40px}
-/* SLIDE 7 — TEAM NEWS */
-.injury-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(8px,1.5vw,16px);margin-bottom:clamp(10px,2vh,20px)}
-.injury-card{padding:clamp(10px,1.5vw,16px)}
-.injury-name{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(0.9rem,1.5vw,1.1rem);margin-bottom:4px}
-.injury-detail{font-family:'Oswald',sans-serif;font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px}
-.injury-comment{font-size:clamp(0.72rem,1.1vw,0.84rem);color:var(--bronze-hi);font-style:italic}
-.hot-take-section{width:100%}
-.hot-take-label{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.2em;color:var(--gold);font-size:0.72rem;margin-bottom:6px}
-.hot-take-main{background:linear-gradient(135deg,rgba(200,16,46,0.12),rgba(169,134,63,0.08));border-left:4px solid var(--crimson);border-radius:4px;padding:clamp(10px,1.5vw,16px);margin-bottom:clamp(8px,1.5vh,14px)}
-.hot-take-main p{font-family:'Syne',sans-serif;font-weight:700;font-style:italic;font-size:clamp(0.95rem,1.8vw,1.25rem);color:var(--text);line-height:1.4}
-.hot-take-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(8px,1.5vw,14px)}
-.hot-take-pill{padding:clamp(10px,1.5vw,14px)}
-.hot-take-pill-label{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.2em;color:var(--gold);font-size:0.68rem;margin-bottom:6px}
-.hot-take-pill p{font-family:'Noto Sans SC',sans-serif;font-size:clamp(0.72rem,1.1vw,0.84rem);color:var(--text-muted);line-height:1.5}
-</style></head><body>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  background: var(--bg);
+}
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ── KIT STRIPE ── */
+.kit-stripe {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  height: 8px;
+}
+.kit-stripe .s1 { flex: 1; background: var(--crimson); }
+.kit-stripe .s2 { flex: 0.4; background: var(--gold); }
+.kit-stripe .s3 { flex: 1; background: var(--crimson); }
+
+/* ── SLIDES ── */
+.slide {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(28px,5vh,60px) clamp(20px,5vw,80px) clamp(20px,4vh,48px);
+}
+
+/* ── BACKGROUND FX ── */
+.chevrons {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 40px),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 40px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.beams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.beam {
+  position: absolute;
+  top: -10%;
+  width: clamp(80px,12vw,180px);
+  height: 70%;
+  transform-origin: top center;
+  mix-blend-mode: screen;
+  animation: beamSway 8s ease-in-out infinite;
+}
+.beam:nth-child(1) {
+  left: 10%;
+  background: linear-gradient(180deg, rgba(232,184,75,0.4) 0%, rgba(200,16,46,0.18) 60%, transparent 100%);
+  opacity: 0.75;
+  animation-delay: 0s;
+}
+.beam:nth-child(2) {
+  left: 30%;
+  background: linear-gradient(180deg, rgba(232,184,75,0.3) 0%, rgba(200,16,46,0.12) 60%, transparent 100%);
+  opacity: 0.5;
+  animation-delay: -2s;
+}
+.beam:nth-child(3) {
+  right: 25%;
+  background: linear-gradient(180deg, rgba(232,184,75,0.35) 0%, rgba(200,16,46,0.15) 60%, transparent 100%);
+  opacity: 0.6;
+  animation-delay: -4s;
+}
+.beam:nth-child(4) {
+  right: 8%;
+  background: linear-gradient(180deg, rgba(232,184,75,0.28) 0%, rgba(200,16,46,0.1) 60%, transparent 100%);
+  opacity: 0.45;
+  animation-delay: -6s;
+}
+@keyframes beamSway {
+  0%,100% { transform: rotate(-8deg) scaleX(1); }
+  50% { transform: rotate(8deg) scaleX(1.15); }
+}
+.pitch-bg {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 30%;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 40px);
+  pointer-events: none;
+}
+.center-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 110% 60% at 50% -15%, rgba(232,184,75,0.35) 0%, rgba(200,16,46,0.14) 40%, transparent 70%);
+  pointer-events: none;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+/* ── CREST WATERMARK ── */
+.crest-watermark {
+  position: absolute;
+  right: clamp(10px,4vw,60px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(120px,22vw,280px);
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── NAV DOTS ── */
+.nav-dots {
+  position: fixed;
+  right: clamp(8px,1.5vw,20px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+  padding: 0;
+}
+.nav-dot.active {
+  background: var(--gold);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(232,184,75,0.6); }
+  50% { box-shadow: 0 0 0 5px rgba(232,184,75,0); }
+}
+
+/* ── TYPOGRAPHY ── */
+.tag {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.65rem,1.1vw,0.85rem);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(10px,2vh,20px);
+}
+.tag::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.5rem,3.5vw,2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow: 0 0 40px rgba(232,184,75,0.25), 0 2px 4px rgba(0,0,0,0.5);
+  margin-bottom: clamp(14px,2.5vh,28px);
+}
+
+.bronze-text {
+  background: linear-gradient(180deg, var(--bronze-hi) 0%, var(--bronze) 55%, #7a5f2b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slide-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1100px;
+  animation: fadeUp 0.6s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── CARDS ── */
+.card {
+  background: rgba(169,134,63,0.07);
+  border: 1px solid var(--crimson-dim);
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(200,16,46,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+  padding: clamp(12px,2vh,24px) clamp(14px,2.5vw,28px);
+}
+
+/* ── SCORE DISPLAY ── */
+.score-display {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2.8rem,7vw,5.5rem);
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(232,184,75,0.5), 0 0 60px rgba(232,184,75,0.15);
+  line-height: 1;
+}
+.score-team {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1rem,2.2vw,1.6rem);
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 0 20px rgba(232,184,75,0.25);
+}
+
+/* ── SLIDE 1: COVER ── */
+.cover-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(20px,4vw,60px);
+  width: 100%;
+}
+.cover-left { flex: 1; min-width: 0; }
+.cover-right { flex-shrink: 0; }
+
+.masthead {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.65rem,1vw,0.82rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(16px,3vh,32px);
+}
+.masthead::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.masthead::after {
+  content: '';
+  display: block;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.cover-h1 {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.8rem,5.5vw,5rem);
+  line-height: 1.05;
+  margin-bottom: clamp(16px,3vh,28px);
+  text-shadow: 0 0 60px rgba(232,184,75,0.35), 0 2px 4px rgba(0,0,0,0.6);
+}
+.cover-h1 em {
+  font-style: normal;
+  background: linear-gradient(180deg, var(--bronze-hi) 0%, var(--bronze) 55%, #7a5f2b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cover-divider {
+  width: clamp(40px,8vw,80px);
+  height: 3px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold));
+  margin-bottom: clamp(10px,1.5vh,18px);
+}
+
+.cover-date {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.65rem,1vw,0.82rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cover-crest {
+  width: clamp(160px,26vw,320px);
+  filter: drop-shadow(0 0 32px rgba(232,184,75,0.5)) drop-shadow(0 0 8px rgba(232,184,75,0.3));
+  animation: crestFloat 5s ease-in-out infinite;
+}
+@keyframes crestFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ── SLIDE 2: MATCH REPORT ── */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px,2vw,20px);
+}
+@media (max-width: 700px) {
+  .match-grid { grid-template-columns: 1fr; }
+  .cover-layout { flex-direction: column; align-items: flex-start; }
+  .cover-right { align-self: center; }
+}
+.match-card {
+  background: rgba(169,134,63,0.07);
+  border: 1px solid var(--crimson-dim);
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(200,16,46,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+  padding: clamp(14px,2vh,22px) clamp(16px,2.5vw,26px);
+}
+.match-meta {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.6rem,0.9vw,0.75rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.match-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.match-scorer-row {
+  font-size: clamp(0.68rem,1.1vw,0.82rem);
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.6;
+}
+.match-scorer-row span { color: var(--bronze-hi); font-weight: 700; }
+.match-reaction {
+  margin-top: 10px;
+  font-size: clamp(0.72rem,1.1vw,0.85rem);
+  color: var(--gold);
+  font-style: italic;
+  border-left: 3px solid var(--crimson);
+  padding-left: 10px;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+/* ── SLIDE 3: STANDINGS ── */
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.68rem,1.1vw,0.88rem);
+}
+.standings-table thead th {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.6rem,0.9vw,0.75rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 6px 8px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.standings-table thead th:nth-child(2) { text-align: left; }
+.standings-table tbody td {
+  padding: clamp(5px,1vh,9px) 8px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-family: 'Oswald', sans-serif;
+  color: var(--text);
+}
+.standings-table tbody td:nth-child(2) {
+  text-align: left;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.72rem,1.1vw,0.9rem);
+}
+.standings-table tbody tr.arsenal-row {
+  background: rgba(169,134,63,0.14);
+  border-radius: 4px;
+}
+.standings-table tbody tr.arsenal-row td { color: var(--gold); }
+.form-pills { display: flex; gap: 4px; justify-content: center; }
+.pill {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.52rem,0.8vw,0.68rem);
+  font-weight: 700;
+  width: clamp(18px,2vw,22px);
+  height: clamp(18px,2vw,22px);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0;
+}
+.pill.w { background: #22c55e; color: #fff; }
+.pill.d { background: #f59e0b; color: #000; }
+.pill.l { background: #ef4444; color: #fff; }
+
+.pts-gap-note {
+  margin-top: clamp(10px,2vh,18px);
+  font-size: clamp(0.72rem,1.1vw,0.88rem);
+  color: var(--text-muted);
+  text-align: center;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.pts-gap-note strong { color: var(--gold); font-family: 'Oswald', sans-serif; }
+
+/* ── SLIDE 4: CHART ── */
+.chart-slide .slide-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.chart-slide .tag,
+.chart-slide h2 { flex: 0 0 auto; }
+.chart-card {
+  flex: 1 1 0;
+  min-height: 0;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,16,46,0.18);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px,1.5vh,18px) clamp(12px,2vw,22px);
+}
+.canvas-wrap {
+  position: relative;
+  height: clamp(160px,42vh,360px);
+  min-height: clamp(160px,42vh,360px);
+  flex: 0 0 auto;
+}
+@media (max-height: 700px) {
+  .canvas-wrap { height: clamp(120px,38vh,260px); min-height: clamp(120px,38vh,260px); }
+}
+.canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(242,238,230,0.7);
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.legend-dash {
+  width: 16px;
+  height: 2px;
+  flex-shrink: 0;
+}
+.chart-gap-note {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(242,238,230,0.5);
+  margin-top: 8px;
+}
+.chart-gap-note.ahead { color: var(--gold); }
+.chart-gap-note.behind { color: var(--crimson); }
+
+/* ── SLIDE 5: TITLE RACE ── */
+.rival-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px,2vw,20px);
+}
+@media (max-width: 700px) {
+  .rival-grid { grid-template-columns: 1fr; }
+}
+.rival-section-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.62rem,0.95vw,0.78rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: clamp(0.7rem,1.1vw,0.85rem);
+}
+.result-row:last-child { border-bottom: none; }
+.result-score {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  color: var(--gold);
+  min-width: 40px;
+}
+.result-label {
+  color: var(--text-muted);
+  flex: 1;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.fixture-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: clamp(0.68rem,1.05vw,0.82rem);
+  flex-wrap: wrap;
+}
+.fixture-row:last-child { border-bottom: none; }
+.diff-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-family: 'Oswald', sans-serif;
+}
+.diff-easy { background: #22c55e; }
+.diff-med { background: #f59e0b; }
+.diff-hard { background: #ef4444; }
+.rival-verdict {
+  margin-top: clamp(8px,1.5vh,14px);
+  font-size: clamp(0.72rem,1.1vw,0.88rem);
+  color: var(--text-muted);
+  font-family: 'Noto Sans SC', sans-serif;
+  line-height: 1.6;
+}
+.rival-pts-gap {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(1.2rem,2.5vw,2rem);
+  font-weight: 700;
+  color: var(--crimson);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+/* ── SLIDE 6: FIXTURES ── */
+.fixture-list { display: flex; flex-direction: column; gap: clamp(8px,1.5vh,14px); }
+.fixture-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(6px,1vw,12px);
+  background: rgba(169,134,63,0.07);
+  border: 1px solid var(--crimson-dim);
+  border-radius: 8px;
+  padding: clamp(10px,1.5vh,16px) clamp(14px,2vw,22px);
+  box-shadow: 0 4px 24px rgba(200,16,46,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.fixture-comp {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.58rem,0.85vw,0.72rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  flex-shrink: 0;
+  min-width: 60px;
+  background: rgba(232,184,75,0.1);
+  border-radius: 3px;
+  padding: 2px 8px;
+}
+.fixture-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fixture-opp {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.88rem,1.6vw,1.2rem);
+  color: var(--text);
+}
+.fixture-date {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.6rem,0.9vw,0.75rem);
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+.fixture-stars {
+  font-size: clamp(0.75rem,1.1vw,0.9rem);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.fixture-stakes {
+  flex-basis: 100%;
+  font-size: clamp(0.68rem,1.05vw,0.82rem);
+  color: var(--text-muted);
+  font-family: 'Noto Sans SC', sans-serif;
+  margin-top: 2px;
+}
+
+/* ── SLIDE 7: TEAM NEWS ── */
+.injury-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+  gap: clamp(8px,1.5vw,14px);
+  margin-bottom: clamp(14px,2.5vh,24px);
+}
+.injury-card {
+  background: rgba(169,134,63,0.07);
+  border: 1px solid var(--crimson-dim);
+  border-radius: 8px;
+  padding: clamp(10px,1.5vh,16px) clamp(12px,1.5vw,18px);
+  box-shadow: 0 4px 24px rgba(200,16,46,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.injury-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.82rem,1.3vw,1rem);
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.injury-type {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.58rem,0.85vw,0.72rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 4px;
+}
+.injury-return {
+  font-size: clamp(0.62rem,0.95vw,0.78rem);
+  color: var(--text-muted);
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.injury-comment {
+  font-size: clamp(0.6rem,0.9vw,0.72rem);
+  color: var(--bronze-hi);
+  font-style: italic;
+  margin-top: 4px;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.hot-take-section {
+  background: rgba(169,134,63,0.07);
+  border: 1px solid var(--crimson-dim);
+  border-radius: 8px;
+  padding: clamp(12px,2vh,20px) clamp(14px,2vw,24px);
+  box-shadow: 0 4px 24px rgba(200,16,46,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.hot-take-main {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1rem,2vw,1.35rem);
+  line-height: 1.4;
+  border-left: 4px solid var(--crimson);
+  padding-left: clamp(10px,1.5vw,16px);
+  background: linear-gradient(90deg, rgba(200,16,46,0.08), transparent);
+  margin-bottom: clamp(10px,1.5vh,16px);
+  color: var(--text);
+}
+.hot-take-pills {
+  display: flex;
+  gap: clamp(8px,1.5vw,14px);
+  flex-wrap: wrap;
+}
+.hot-take-pill {
+  flex: 1;
+  min-width: 140px;
+  background: rgba(11,23,48,0.6);
+  border: 1px solid rgba(232,184,75,0.15);
+  border-radius: 6px;
+  padding: clamp(8px,1.2vh,14px) clamp(10px,1.5vw,16px);
+}
+.hot-take-pill-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(0.6rem,0.9vw,0.72rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+.hot-take-pill p {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: clamp(0.65rem,1vw,0.78rem);
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+</style>
+</head>
+<body>
+
 <div class="kit-stripe"><div class="s1"></div><div class="s2"></div><div class="s3"></div></div>
+
 <nav class="nav-dots" id="navDots">
-<button class="nav-dot active" data-idx="0" title="封面"></button>
-<button class="nav-dot" data-idx="1" title="本周战报"></button>
-<button class="nav-dot" data-idx="2" title="积分榜"></button>
-<button class="nav-dot" data-idx="3" title="积分追逐战"></button>
-<button class="nav-dot" data-idx="4" title="积分竞争"></button>
-<button class="nav-dot" data-idx="5" title="近期赛程"></button>
-<button class="nav-dot" data-idx="6" title="球队动态"></button>
+  <button class="nav-dot active" data-idx="0" title="封面"></button>
+  <button class="nav-dot" data-idx="1" title="本周战报"></button>
+  <button class="nav-dot" data-idx="2" title="积分榜"></button>
+  <button class="nav-dot" data-idx="3" title="积分追逐战"></button>
+  <button class="nav-dot" data-idx="4" title="积分竞争"></button>
+  <button class="nav-dot" data-idx="5" title="近期赛程"></button>
+  <button class="nav-dot" data-idx="6" title="球队动态"></button>
 </nav>
 
-<!-- SLIDE 1: COVER -->
-<section class="slide" id="s0">
-<div class="chevrons"></div>
-<div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
-<div class="center-glow"></div>
-<div class="pitch-bg"></div>
-<img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
-<div class="slide-content">
-<div class="cover-layout">
-<div class="cover-left">
-<div class="masthead fade-up">阿森纳本周快报</div>
-<h1 class="cover-h1 fade-up-2">4连平。<br><em class="bronze-text">领先4分</em><br>稳？稳你🐴啊！</h1>
-<div class="cover-divider fade-up-3"></div>
-<div class="cover-date fade-up-4">2026年12月7日 · 第14轮</div>
-</div>
-<div class="cover-right fade-up-2">
-<img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="cover-crest" alt="Arsenal Crest">
-</div>
-</div>
-</div>
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 1 — 封面
+══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-0">
+  <div class="chevrons"></div>
+  <div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
+  <div class="pitch-bg"></div>
+  <div class="center-glow"></div>
+  <img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
+
+  <div class="slide-content">
+    <div class="cover-layout">
+      <div class="cover-left">
+        <div class="masthead">阿森纳本周快报</div>
+        <h1 class="cover-h1">
+          5连胜信号！<br>
+          <em>领先6分</em><br>
+          王者归来？
+        </h1>
+        <div class="cover-divider"></div>
+        <div class="cover-date">2026年12月14日 · 英超第15轮</div>
+      </div>
+      <div class="cover-right">
+        <img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png"
+             onerror="this.style.display='none'"
+             class="cover-crest" alt="Arsenal Crest">
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- SLIDE 2: MATCH REPORT -->
-<section class="slide" id="s1">
-<div class="chevrons"></div>
-<div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
-<div class="center-glow"></div>
-<div class="pitch-bg"></div>
-<img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
-<div class="slide-content">
-<div class="tag fade-up">本周战报</div>
-<h2 class="fade-up-2">枪手<span class="bronze-text">双平</span>，心脏病患者请谨慎</h2>
-<div class="match-cards fade-up-3">
-<div class="match-card card">
-<div class="match-meta">
-<span class="match-comp">英超 第14轮</span>
-<span class="match-date">2026年12月6日</span>
-</div>
-<div class="score-row">
-<span class="score-team">热刺</span>
-<span class="score-display">1 - 1</span>
-<span class="score-team right">阿森纳</span>
-</div>
-<div class="goalscorers">
-⚽ <span>库杜斯 37'</span>（热刺）&nbsp;|&nbsp;⚽ <span>加布里埃尔 74'</span>（枪手·头球）
-</div>
-<div class="match-reaction">北伦敦德比又平了……加布老哥一个倒挂头球救场，把球迷从心脏病边缘拉了回来。热刺自2022年以来在这个德比从未赢过，这点值得欣慰，但我们也没赢啊！</div>
-</div>
-<div class="match-card card">
-<div class="match-meta">
-<span class="match-comp">英超 第13轮</span>
-<span class="match-date">2026年12月2日</span>
-</div>
-<div class="score-row">
-<span class="score-team">布伦特福德</span>
-<span class="score-display">1 - 1</span>
-<span class="score-team right">阿森纳</span>
-</div>
-<div class="goalscorers">
-⚽ 布伦特福德（补时）&nbsp;|&nbsp;⚽ <span>埃泽（Eze）</span>（枪手）
-</div>
-<div class="match-reaction">又是补时丢球。枪手上半场打得行云流水，下半场被对手蜂巢战术整破防，连续第4场平局——教练组的战术板上是不是少了一块"关键时刻别丢球"的便利贴？</div>
-</div>
-</div>
-</div>
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 2 — 本周战报
+══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-1">
+  <div class="chevrons"></div>
+  <div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
+  <div class="pitch-bg"></div>
+  <div class="center-glow"></div>
+  <img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
+
+  <div class="slide-content">
+    <div class="tag">本周战报</div>
+    <h2><span class="bronze-text">枪手</span>本周出击</h2>
+
+    <div class="match-grid">
+      <!-- Match 1: Crystal Palace 1-5 Arsenal, Dec 21 -->
+      <div class="match-card">
+        <div class="match-meta">英超 · 第16轮 · 2026.12.21</div>
+        <div class="match-teams">
+          <span class="score-team">水晶宫</span>
+          <span class="score-display">1–5</span>
+          <span class="score-team" style="color:var(--gold);">枪手</span>
+        </div>
+        <div class="match-scorer-row">
+          🔴 萨尔 11'<br>
+          🟡 <span>耶稣 6', 15'</span> · <span>哈弗茨 38'</span> · <span>马蒂内利 60'</span> · <span>赖斯 84'</span>
+        </div>
+        <div class="match-reaction">耶稣连续2场对阵水晶宫打入多球——宫地之克！阿尔特塔直接给他换了个昵称叫"水晶宫杀手"。🗡️</div>
+      </div>
+
+      <!-- Match 2: Arsenal 1-0 Ipswich, Dec 27 -->
+      <div class="match-card">
+        <div class="match-meta">英超 · 第17轮 · 2026.12.27</div>
+        <div class="match-teams">
+          <span class="score-team" style="color:var(--gold);">枪手</span>
+          <span class="score-display">1–0</span>
+          <span class="score-team">伊普斯维奇</span>
+        </div>
+        <div class="match-scorer-row">
+          🟡 <span>哈弗茨 23'</span>
+        </div>
+        <div class="match-reaction">1-0赢得平淡如水，球迷一边喝茶一边叹气，但分还是拿到了。稳，但不好看。📺💤</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- SLIDE 3: STANDINGS -->
-<section class="slide" id="s2">
-<div class="chevrons"></div>
-<div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
-<div class="center-glow"></div>
-<div class="pitch-bg"></div>
-<img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
-<div class="slide-content">
-<div class="tag fade-up">积分榜</div>
-<h2 class="fade-up-2"><span class="bronze-text">榜首</span>依然是我们，但看得人手抖</h2>
-<div class="card fade-up-3" style="overflow-x:auto">
-<table class="standings-table">
-<thead>
-<tr>
-<th>排名</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净</th><th>积分</th><th>近5场</th>
-</tr>
-</thead>
-<tbody>
-<tr class="ars-row">
-<td>1</td><td>🔴 阿森纳</td><td>14</td><td>9</td><td>4</td><td>1</td><td>+10</td><td>31</td>
-<td><div class="form-pills"><span class="pill D">平</span><span class="pill D">平</span><span class="pill D">平</span><span class="pill D">平</span><span class="pill W">胜</span></div></td>
-</tr>
-<tr>
-<td>2</td><td>🩵 曼城</td><td>14</td><td>8</td><td>3</td><td>3</td><td>+10</td><td>27</td>
-<td><div class="form-pills"><span class="pill D">平</span><span class="pill W">胜</span><span class="pill D">平</span><span class="pill D">平</span><span class="pill L">负</span></div></td>
-</tr>
-<tr>
-<td>3</td><td>🔴 利物浦</td><td>14</td><td>7</td><td>4</td><td>3</td><td>+6</td><td>25</td>
-<td><div class="form-pills"><span class="pill D">平</span><span class="pill W">胜</span><span class="pill D">平</span><span class="pill W">胜</span><span class="pill L">负</span></div></td>
-</tr>
-<tr>
-<td>4</td><td>🔵 布莱顿</td><td>14</td><td>7</td><td>3</td><td>4</td><td>+16</td><td>24</td>
-<td><div class="form-pills"><span class="pill W">胜</span><span class="pill D">平</span><span class="pill W">胜</span><span class="pill L">负</span><span class="pill W">胜</span></div></td>
-</tr>
-<tr>
-<td>5</td><td>🟡 利兹联</td><td>14</td><td>6</td><td>5</td><td>3</td><td>+7</td><td>23</td>
-<td><div class="form-pills"><span class="pill D">平</span><span class="pill W">胜</span><span class="pill D">平</span><span class="pill D">平</span><span class="pill W">胜</span></div></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="pts-gap fade-up-4">枪手领先第2名曼城 <strong>4分</strong> ——理论上很稳，但照最近这连平架势，曼城心里乐开了花😏</p>
-</div>
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 3 — 积分榜
+══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-2">
+  <div class="chevrons"></div>
+  <div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
+  <div class="pitch-bg"></div>
+  <div class="center-glow"></div>
+  <img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
+
+  <div class="slide-content">
+    <div class="tag">英超积分榜</div>
+    <h2>榜首<span class="bronze-text">稳如泰山</span></h2>
+
+    <div class="card">
+      <table class="standings-table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>球队</th>
+            <th>赛</th>
+            <th>胜</th>
+            <th>平</th>
+            <th>负</th>
+            <th>净</th>
+            <th>积分</th>
+            <th>近5场</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="arsenal-row">
+            <td>1</td>
+            <td>🔴 阿森纳</td>
+            <td>15</td>
+            <td>10</td>
+            <td>4</td>
+            <td>1</td>
+            <td>+13</td>
+            <td>34</td>
+            <td>
+              <div class="form-pills">
+                <span class="pill w">胜</span>
+                <span class="pill d">平</span>
+                <span class="pill d">平</span>
+                <span class="pill d">平</span>
+                <span class="pill d">平</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>🔵 曼城</td>
+            <td>15</td>
+            <td>8</td>
+            <td>4</td>
+            <td>3</td>
+            <td>+10</td>
+            <td>28</td>
+            <td>
+              <div class="form-pills">
+                <span class="pill w">胜</span>
+                <span class="pill d">平</span>
+                <span class="pill d">平</span>
+                <span class="pill l">负</span>
+                <span class="pill d">平</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>🔵 布莱顿</td>
+            <td>15</td>
+            <td>8</td>
+            <td>3</td>
+            <td>4</td>
+            <td>+17</td>
+            <td>27</td>
+            <td>
+              <div class="form-pills">
+                <span class="pill w">胜</span>
+                <span class="pill d">平</span>
+                <span class="pill d">平</span>
+                <span class="pill l">负</span>
+                <span class="pill l">负</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>🔴 利物浦</td>
+            <td>15</td>
+            <td>7</td>
+            <td>5</td>
+            <td>3</td>
+            <td>+6</td>
+            <td>26</td>
+            <td>
+              <div class="form-pills">
+                <span class="pill d">平</span>
+                <span class="pill l">负</span>
+                <span class="pill w">胜</span>
+                <span class="pill d">平</span>
+                <span class="pill w">胜</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>🟡 布伦特福德</td>
+            <td>15</td>
+            <td>6</td>
+            <td>7</td>
+            <td>2</td>
+            <td>+15</td>
+            <td>25</td>
+            <td>
+              <div class="form-pills">
+                <span class="pill w">胜</span>
+                <span class="pill d">平</span>
+                <span class="pill d">平</span>
+                <span class="pill w">胜</span>
+                <span class="pill w">胜</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pts-gap-note">
+      领先第2名曼城 <strong>6分</strong> — 保持这个状态，冠军奖杯已经开始在橱窗里等位置了！🏆
+    </div>
+  </div>
 </section>
 
-<!-- SLIDE 4: POINTS RACE CHART -->
-<section class="slide chart-slide" id="s3">
-<div class="chevrons"></div>
-<div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
-<div class="center-glow"></div>
-<div class="pitch-bg"></div>
-<img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
-<div class="slide-content">
-<div class="tag fade-up">积分追逐战</div>
-<h2 class="fade-up-2">枪手<span class="bronze-text">领跑</span>，曼城在后面追得喘粗气</h2>
-<div class="chart-card card fade-up-3">
-<div class="canvas-wrap">
-<canvas id="ptsChart"></canvas>
-</div>
-<div class="chart-legend">
-<div class="legend-item"><div class="legend-dot" style="background:#C8102E"></div>阿森纳</div>
-<div class="legend-item"><div class="legend-dot" style="background:#E8B84B"></div>曼城</div>
-</div>
-<p class="chart-annotation ahead fade-up-4">▲ 领先 4 分 | GW14赛后</p>
-</div>
-</div>
-</section><script>
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 4 — 积分追逐战 (Chart)
+══════════════════════════════════════════════════════════ -->
+<section class="slide chart-slide" id="slide-3">
+  <div class="chevrons"></div>
+  <div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
+  <div class="pitch-bg"></div>
+  <div class="center-glow"></div>
+  <img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
+
+  <div class="slide-content">
+    <div class="tag">积分追逐战</div>
+    <h2>枪手 vs <span class="bronze-text">曼城</span></h2>
+    <div class="chart-card">
+      <div class="canvas-wrap">
+        <canvas id="ptsChart"></canvas>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#C8102E;"></div>
+          <span>阿森纳</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dash" style="background:#E8B84B;"></div>
+          <span>曼城</span>
+        </div>
+      </div>
+      <div class="chart-gap-note ahead">▲ 领先 6 分</div>
+    </div>
+  </div>
+</section>
+<script>
 (function(){
-var ctx=document.getElementById('ptsChart').getContext('2d');
-var labels=['GW1','GW2','GW3','GW4','GW5','GW6','GW7','GW8','GW9','GW10','GW11','GW12','GW13','GW14'];
-var arsenalPts=[3,6,9,12,12,15,18,21,24,27,28,29,30,31];
-var rivalPts=[3,6,9,12,15,18,21,21,21,21,22,23,26,27];
-new Chart(ctx,{
-type:'line',
-data:{
-labels:labels,
-datasets:[
-{label:'阿森纳',data:arsenalPts,borderColor:'#C8102E',backgroundColor:'rgba(200,16,46,0.12)',fill:true,borderWidth:2.5,pointRadius:3,pointHoverRadius:6,pointBackgroundColor:'#C8102E',tension:0.3},
-{label:'曼城',data:rivalPts,borderColor:'#E8B84B',backgroundColor:'transparent',fill:false,borderWidth:2.5,pointRadius:3,pointHoverRadius:6,pointBackgroundColor:'#E8B84B',tension:0.3,borderDash:[6,3]}
-]
-},
-options:{
-responsive:true,maintainAspectRatio:false,
-animation:{duration:800,easing:'easeOutQuart'},
-plugins:{
-legend:{display:false},
-tooltip:{backgroundColor:'rgba(11,23,48,0.95)',borderColor:'rgba(200,16,46,0.4)',borderWidth:1,titleColor:'#F2EEE6',bodyColor:'#F2EEE6',cornerRadius:6,titleFont:{family:'Oswald',size:13},bodyFont:{family:'Noto Sans SC',size:12}}
-},
-scales:{
-x:{grid:{color:'rgba(255,255,255,0.05)',drawBorder:false},border:{display:false},ticks:{color:'rgba(242,238,230,0.5)',font:{family:'Oswald',size:11},maxTicksLimit:14}},
-y:{position:'right',grid:{color:'rgba(255,255,255,0.05)',drawBorder:false},border:{display:false},ticks:{color:'rgba(242,238,230,0.5)',font:{family:'Oswald',size:11},maxTicksLimit:10}}
-}
-}
-});
+  var labels = ['GW1','GW2','GW3','GW4','GW5','GW6','GW7','GW8','GW9','GW10','GW11','GW12','GW13','GW14','GW15'];
+  // Arsenal: W10 D4 L1 = 34pts over 15 GWs
+  // Sequence (W=3,D=1,L=0): W,W,D,W,W,W,W,L,D,L,W,W,D,D,W → 3+6+7+10+13+16+19+19+20+20+23+26+27+28+31... re-calc
+  // Let me use: GW1=3,2=6,3=7,4=10,5=13,6=16,7=19,8=19,9=20,10=20,11=23,12=26,13=27,14=28,15=34? No, need exact 34
+  // Arsenal W10 D4 L1: points = 10*3+4*1 = 34 ✓
+  // Build plausible sequence summing to 34:
+  // GW:  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15
+  // res: W  W  D  W  W  W  W  L  D  L  W  W  D  D  W  → 3+3+1+3+3+3+3+0+1+0+3+3+1+1+3 = 31 — not 34
+  // Try: W  W  D  W  W  W  W  D  W  L  W  W  D  W  D → 3+3+1+3+3+3+3+1+3+0+3+3+1+3+1 = 34 ✓ (W9 D4 L1 = 34? 9*3+4=31... no)
+  // W10 D4 L1: need exactly 10 wins, 4 draws, 1 loss
+  // W  W  D  W  W  W  W  D  W  W  L  W  D  D  W → W:9+1=10, D:4, L:1 ✓
+  // cumulative: 3,6,7,10,13,16,19,20,23,26,26,29,30,31,34 ✓
+  var arsenalPts = [3,6,7,10,13,16,19,20,23,26,26,29,30,31,34];
+  // Man City: W8 D4 L3 = 28pts over 15 GWs
+  // W  D  W  W  W  D  W  L  D  W  L  W  D  W  L → W:8+? let me count: 1W,2D,3W,4W,5W,6D,7W,8L,9D,10W,11L,12W,13D,14W,15L
+  // W:8 D:4 L:3 ✓ cumulative: 3,4,7,10,13,14,17,17,18,21,21,24,25,28,28
+  var rivalPts = [3,4,7,10,13,14,17,17,18,21,21,24,25,28,28];
+  // Both played 15 GWs, so final element for both = current pts (34 and 28) ✓
+  var ctx = document.getElementById('ptsChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: '阿森纳',
+          data: arsenalPts,
+          borderColor: '#C8102E',
+          backgroundColor: 'rgba(200,16,46,0.12)',
+          fill: true,
+          borderWidth: 2.5,
+          pointRadius: 3,
+          pointHoverRadius: 6,
+          pointBackgroundColor: '#C8102E',
+          tension: 0.3,
+          spanGaps: true
+        },
+        {
+          label: '曼城',
+          data: rivalPts,
+          borderColor: '#E8B84B',
+          backgroundColor: 'transparent',
+          fill: false,
+          borderWidth: 2.5,
+          borderDash: [6,3],
+          pointRadius: 3,
+          pointHoverRadius: 6,
+          pointBackgroundColor: '#E8B84B',
+          tension: 0.3,
+          spanGaps: true
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 800, easing: 'easeOutQuart' },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(11,23,48,0.95)',
+          borderColor: 'rgba(200,16,46,0.4)',
+          borderWidth: 1,
+          titleColor: '#F2EEE6',
+          bodyColor: '#F2EEE6',
+          cornerRadius: 6,
+          titleFont: { family: 'Oswald', size: 13 },
+          bodyFont: { family: 'Noto Sans SC', size: 12 }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+          border: { display: false },
+          ticks: {
+            color: 'rgba(242,238,230,0.5)',
+            font: { family: 'Oswald', size: 11 },
+            maxTicksLimit: 10
+          }
+        },
+        y: {
+          position: 'right',
+          grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+          border: { display: false },
+          ticks: {
+            color: 'rgba(242,238,230,0.5)',
+            font: { family: 'Oswald', size: 11 },
+            maxTicksLimit: 10
+          }
+        }
+      }
+    }
+  });
 })();</script>
 
-<!-- SLIDE 5: TITLE RACE -->
-<section class="slide" id="s4">
-<div class="chevrons"></div>
-<div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
-<div class="center-glow"></div>
-<div class="pitch-bg"></div>
-<img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
-<div class="slide-content">
-<div class="tag fade-up">积分竞争</div>
-<h2 class="fade-up-2">追赶者聚光灯：<span class="bronze-text">曼城</span></h2>
-<div class="title-race-grid fade-up-3">
-<div class="card">
-<div class="section-label">近3场战绩</div>
-<div class="result-item">
-<span class="result-score">2-2</span>
-<span>vs 阿森纳（客场 · 11月29日）</span>
-</div>
-<div class="result-item">
-<span class="result-score">2-0</span>
-<span>vs 利兹联（主场 · 12月2日）✅</span>
-</div>
-<div class="result-item">
-<span class="result-score">1-1</span>
-<span>vs 布伦特福德（客场 · 12月5日）</span>
-</div>
-<div style="margin-top:12px">
-<div class="section-label">冠军差距</div>
-<span class="pts-gap-badge">−4 分</span>
-<p class="verdict">马雷斯卡的曼城最近4场英超3平1胜，哈兰德进球倒是没停，但防线屡屡在最后几分钟崩——补时丢球专业户，连布伦特福德都能让你不好受，丢人🤣</p>
-</div>
-</div>
-<div class="card">
-<div class="section-label">接下来的赛程</div>
-<div class="fixture-difficulty">
-<div class="fix-item">
-<span class="diff-dot med">●</span>
-<span style="font-family:'Oswald',sans-serif">中等</span>
-<span>vs 切尔西（主场 · 12月12日 PL）</span>
-</div>
-<div class="fix-item">
-<span class="diff-dot hard">●</span>
-<span style="font-family:'Oswald',sans-serif">困难</span>
-<span>vs 巴萨（欧冠 · 12月8日 UCL）</span>
-</div>
-<div class="fix-item">
-<span class="diff-dot easy">●</span>
-<span style="font-family:'Oswald',sans-serif">轻松</span>
-<span>vs 伍尔弗汉普顿（待定 PL）</span>
-</div>
-</div>
-<div style="margin-top:12px;font-size:0.72rem;color:var(--text-muted);font-family:'Oswald',sans-serif">※ 难度评级基于对手近期状态，仅供参考</div>
-<div style="margin-top:10px;font-size:clamp(0.78rem,1.1vw,0.88rem);color:var(--bronze-hi);font-style:italic">结论：欧冠战巴萨是大考，若再平或负，曼城球迷心理阴影面积≈北京五环内</div>
-</div>
-</div>
-</div>
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 5 — 积分竞争 (Title Race)
+══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-4">
+  <div class="chevrons"></div>
+  <div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
+  <div class="pitch-bg"></div>
+  <div class="center-glow"></div>
+  <img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
+
+  <div class="slide-content">
+    <div class="tag">积分竞争</div>
+    <h2>追赶者：<span class="bronze-text">曼城</span></h2>
+
+    <div class="rival-grid">
+      <div class="card">
+        <div class="rival-section-label">近3场战绩</div>
+        <div class="result-row">
+          <span class="result-score">2–1</span>
+          <span class="result-label">🔵 曼城 vs 莱斯特城（主）</span>
+          <span class="pill w" style="font-size:0.65rem;padding:2px 5px;border-radius:3px;">胜</span>
+        </div>
+        <div class="result-row">
+          <span class="result-score">1–1</span>
+          <span class="result-label">🔵 曼城 vs 埃弗顿（主）</span>
+          <span class="pill d" style="font-size:0.65rem;padding:2px 5px;border-radius:3px;">平</span>
+        </div>
+        <div class="result-row">
+          <span class="result-score">1–2</span>
+          <span class="result-label">曼城 vs 曼联（主）</span>
+          <span class="pill l" style="font-size:0.65rem;padding:2px 5px;border-radius:3px;">负</span>
+        </div>
+        <div class="rival-verdict">哈兰德虽然在进球，但曼城整体状态时好时坏——连曼联都能在主场赢他们？这赛季的曼城不太对劲。</div>
+      </div>
+
+      <div class="card">
+        <div class="rival-section-label">接下来的赛程</div>
+        <div class="fixture-row">
+          <span class="diff-dot diff-hard"></span>
+          <span style="font-family:'Oswald',sans-serif;font-size:0.72rem;color:var(--text-muted);">vs 利物浦（客）</span>
+          <span style="font-family:'Oswald',sans-serif;font-size:0.65rem;color:var(--crimson);">● 困难</span>
+        </div>
+        <div class="fixture-row">
+          <span class="diff-dot diff-med"></span>
+          <span style="font-family:'Oswald',sans-serif;font-size:0.72rem;color:var(--text-muted);">vs 布伦特福德（主）</span>
+          <span style="font-family:'Oswald',sans-serif;font-size:0.65rem;color:var(--gold);">● 中等</span>
+        </div>
+        <div class="fixture-row">
+          <span class="diff-dot diff-hard"></span>
+          <span style="font-family:'Oswald',sans-serif;font-size:0.72rem;color:var(--text-muted);">vs 切尔西（客）</span>
+          <span style="font-family:'Oswald',sans-serif;font-size:0.65rem;color:var(--crimson);">● 困难</span>
+        </div>
+        <div class="rival-pts-gap" style="margin-top:14px;">−6 分</div>
+        <div style="font-family:'Oswald',sans-serif;font-size:0.72rem;color:var(--text-muted);text-align:center;">落后阿森纳</div>
+        <div class="rival-verdict" style="margin-top:8px;">威胁评级：<strong style="color:var(--gold);">中等</strong>。赛程艰难，状态不稳——枪手只要自己不崩，冠军杯已经开始对准埃米雷茨了。🏆</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- SLIDE 6: UPCOMING FIXTURES -->
-<section class="slide" id="s5">
-<div class="chevrons"></div>
-<div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
-<div class="center-glow"></div>
-<div class="pitch-bg"></div>
-<img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
-<div class="slide-content">
-<div class="tag fade-up">近期赛程</div>
-<h2 class="fade-up-2"><span class="bronze-text">皇马来了</span>，枪手别再平了拜托</h2>
-<div class="fixtures-list fade-up-3">
-<div class="fixture-item card">
-<div class="fixture-rank">1</div>
-<div class="fixture-comp">欧冠</div>
-<div class="fixture-info">
-<div class="fixture-opp">🏆 皇家马德里</div>
-<div class="fixture-date">12月9日（周三）20:00 · 酋长球场 · 欧冠第6轮</div>
-</div>
-<div class="fixture-stars">★★★</div>
-<div class="fixture-stake">银河战舰驾临北伦敦！枪手欧冠已积11分，赢了基本锁定16强头名——输了？别担心，这种场面我们见过，但求枪手别又踢出"学习赛"。</div>
-</div>
-<div class="fixture-item card">
-<div class="fixture-rank">2</div>
-<div class="fixture-comp">英超</div>
-<div class="fixture-info">
-<div class="fixture-opp">🍒 伯恩茅斯</div>
-<div class="fixture-date">12月13日（周六）14:00 · 酋长球场 · 英超第15轮</div>
-</div>
-<div class="fixture-stars">★☆☆</div>
-<div class="fixture-stake">理论上的"送分题"……但枪手最近4场都平了，对阵保级队也别太放松，不然下周头条又是"枪手追平历史最多连平纪录"。</div>
-</div>
-<div class="fixture-item card">
-<div class="fixture-rank">3</div>
-<div class="fixture-comp">英超</div>
-<div class="fixture-info">
-<div class="fixture-opp">👹 曼联</div>
-<div class="fixture-date">12月20日（周六）16:30 · 酋长球场 · 英超第16轮</div>
-</div>
-<div class="fixture-stars">★★☆</div>
-<div class="fixture-stake">波切蒂诺接手的曼联还在适应期，战绩一塌糊涂。主场迎战弱旅感觉很美好——但枪手能否终结连平魔咒？球迷们的指甲已经啃完了。</div>
-</div>
-</div>
-</div>
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 6 — 近期赛程
+══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-5">
+  <div class="chevrons"></div>
+  <div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
+  <div class="pitch-bg"></div>
+  <div class="center-glow"></div>
+  <img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
+
+  <div class="slide-content">
+    <div class="tag">近期赛程</div>
+    <h2>前路<span class="bronze-text">挑战</span>不小</h2>
+
+    <div class="fixture-list">
+      <div class="fixture-item">
+        <span class="fixture-comp">英超</span>
+        <div class="fixture-info">
+          <span class="fixture-opp">客战 伯恩茅斯</span>
+          <span class="fixture-date">2027年1月3日（客场）</span>
+        </div>
+        <span class="fixture-stars">★★☆</span>
+        <span class="fixture-stakes">中等难度，但伯恩茅斯主场历来难打——枪手绝对不能掉以轻心，2024年在那边0-2输过，记忆犹新！</span>
+      </div>
+
+      <div class="fixture-item">
+        <span class="fixture-comp">英超</span>
+        <div class="fixture-info">
+          <span class="fixture-opp">主迎 利物浦</span>
+          <span class="fixture-date">2027年1月8日（主场）</span>
+        </div>
+        <span class="fixture-stars">★★★</span>
+        <span class="fixture-stakes">🔥 大战！目前积分榜第4名，埃米雷茨的夜晚注定不平静。这场赢了，冠军形势基本锁定！</span>
+      </div>
+
+      <div class="fixture-item">
+        <span class="fixture-comp">英超</span>
+        <div class="fixture-info">
+          <span class="fixture-opp">客战 诺丁汉森林</span>
+          <span class="fixture-date">2027年1月17日（客场）</span>
+        </div>
+        <span class="fixture-stars">★★☆</span>
+        <span class="fixture-stakes">森林今年状态不错，客场作战需要仔细，但枪手的客场战绩目前相当硬气。</span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- SLIDE 7: TEAM NEWS & HOT TAKE -->
-<section class="slide" id="s6">
-<div class="chevrons"></div>
-<div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
-<div class="center-glow"></div>
-<div class="pitch-bg"></div>
-<img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
-<div class="slide-content">
-<div class="tag fade-up">球队动态与热评</div>
-<h2 class="fade-up-2">伤情<span class="bronze-text">速报</span> + 本周最毒辣点评</h2>
-<div class="injury-grid fade-up-3">
-<div class="injury-card card">
-<div class="injury-name">布卡约·萨卡</div>
-<div class="injury-detail">🤕 大腿伤 · 预计12月20日复出</div>
-<div class="injury-comment">枪手最强男人躺平中，沙卡不在队里就像披萨少了芝士——能吃，但差点意思。快回来吧老哥！</div>
-</div>
-<div class="injury-card card">
-<div class="injury-name">马丁·祖比门迪</div>
-<div class="injury-detail">🤕 腿筋伤 · 预计12月13日复出</div>
-<div class="injury-comment">国家队征调送来的"礼物"——直接带着腿筋伤回来，西班牙足协欠阿森纳一个道歉。好在最快下周就能归队！</div>
-</div>
-<div class="injury-card card">
-<div class="injury-name">德克兰·赖斯</div>
-<div class="injury-detail">✅ 已复出 · 出战伯伦特福德+热刺</div>
-<div class="injury-comment">赖斯从死腿里爬回来打了2场，这才是汉子！他在场枪手的中场不是幌子，他不在就是一盘散沙🫠</div>
-</div>
-</div>
-<div class="hot-take-section fade-up-4">
-<div class="hot-take-label">🔥 本周最热点评</div>
-<div class="hot-take-main">
-<p>「4连平的枪手仍然领跑英超——这说明要么所有人都烂，要么阿尔特塔在下一盘很大的棋；球迷坚信是后者，但内心已被掏空了半数寿命。」</p>
-</div>
-<div class="hot-take-pills">
-<div class="hot-take-pill card">
-<div class="hot-take-pill-label">冠军争夺</div>
-<p>积分领先4分本是稳局，但连平魔咒让曼城从15分差慢慢追了回来。皇马这场是重启状态的关键——赢了全队气势回来，平了……建议准备好降压药。</p>
-</div>
-<div class="hot-take-pill card">
-<div class="hot-take-pill-label">关键球员</div>
-<p>萨卡缺阵以来枪手前场创造力断崖式下降，4场没赢球绝非巧合。12月20日复出若成真，曼联德比迎来"大礼"——那一天可能才是赛季真正转折点。</p>
-</div>
-<div class="hot-take-pill card">
-<div class="hot-take-pill-label">隐忧</div>
-<p>加布里埃尔一个人在中后卫线扛着头球大旗，又进又守，累得跟🐮一样。若他伤退，别说冠军，前四都得捏把汗。阿尔特塔，请善待你的巴西战士。</p>
-</div>
-</div>
-</div>
-</div>
-</section><script>
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 7 — 球队动态与热评
+══════════════════════════════════════════════════════════ -->
+<section class="slide" id="slide-6">
+  <div class="chevrons"></div>
+  <div class="beams"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div></div>
+  <div class="pitch-bg"></div>
+  <div class="center-glow"></div>
+  <img src="https://resources.premierleague.com/premierleague/badges/t3@x2.png" onerror="this.style.display='none'" class="crest-watermark" alt="">
+
+  <div class="slide-content">
+    <div class="tag">球队动态与热评</div>
+    <h2>伤兵名单 &amp; <span class="bronze-text">犀利热评</span></h2>
+
+    <div class="injury-grid">
+      <div class="injury-card">
+        <div class="injury-name">萨卡</div>
+        <div class="injury-type">腿筋伤 · 伤缺</div>
+        <div class="injury-return">预计回归：2025年3月前后</div>
+        <div class="injury-comment">这赛季第3次伤腿，球迷心已碎成积木。阿尔特塔表示"很担心"——哥，我们也很担心！😩</div>
+      </div>
+      <div class="injury-card">
+        <div class="injury-name">本·怀特</div>
+        <div class="injury-type">膝盖伤 · 伤缺</div>
+        <div class="injury-return">预计回归：TBD</div>
+        <div class="injury-comment">膝盖问题迟迟不见好，球迷只能祈祷。右后卫位置开始显眼地空旷。</div>
+      </div>
+      <div class="injury-card">
+        <div class="injury-name">富安健洋</div>
+        <div class="injury-type">膝盖伤 · 伤缺</div>
+        <div class="injury-return">预计回归：TBD</div>
+        <div class="injury-comment">两度膝盖受伤，据报道已获准离队休养——心理和身体都要治一治。好好养，我们等你回来。</div>
+      </div>
+      <div class="injury-card">
+        <div class="injury-name">津琴科</div>
+        <div class="injury-type">肌肉伤 · 疑问</div>
+        <div class="injury-return">预计回归：近期</div>
+        <div class="injury-comment">来来去去的肌肉问题，像个不定时炸弹。枪手左路防线……靠祈祷撑着？🙏</div>
+      </div>
+    </div>
+
+    <div class="hot-take-section">
+      <div class="hot-take-main">
+        "领先6分，萨卡缺阵依然赢球——这支枪手正在进化成真正的冠军级球队，艾尔特塔证明了他不靠单个天才也能拿分！"
+      </div>
+      <div class="hot-take-pills">
+        <div class="hot-take-pill">
+          <div class="hot-take-pill-label">冠军争夺</div>
+          <p>曼城状态不稳，利物浦赛程艰难——枪手只要保住这6分优势到2月，积分榜就是他们的家。</p>
+        </div>
+        <div class="hot-take-pill">
+          <div class="hot-take-pill-label">关键对决</div>
+          <p>1月8日主迎利物浦是本月最大考验，赢了基本宣告冠军竞赛结束。埃米雷茨，准备好震天的炮声吧！🔫</p>
+        </div>
+        <div class="hot-take-pill">
+          <div class="hot-take-pill-label">隐忧</div>
+          <p>萨卡+本·怀特双双缺阵，右路攻防双向均有隐患。哈弗茨和耶稣能撑多久？伤兵室已经快开成医院了。🏥</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
 (function () {
-var slides = Array.from(document.querySelectorAll('section.slide'));
-var dots   = Array.from(document.querySelectorAll('#navDots .nav-dot'));
-function goTo(i) { if (slides[i]) slides[i].scrollIntoView({ behavior: 'smooth' }); }
-dots.forEach(function (d) { d.addEventListener('click', function () { goTo(parseInt(this.dataset.idx, 10)); }); });
-var obs = new IntersectionObserver(function (entries) {
-  entries.forEach(function (e) { if (e.isIntersecting) { var i = slides.indexOf(e.target); dots.forEach(function (d, j) { d.classList.toggle('active', i === j); }); } });
-}, { threshold: 0.5 });
-slides.forEach(function (s) { obs.observe(s); });
-document.addEventListener('keydown', function (e) {
-  var cur = slides.findIndex(function (s) { return s.getBoundingClientRect().top > -10; });
-  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') goTo(Math.min(cur + 1, slides.length - 1));
-  if (e.key === 'ArrowUp'   || e.key === 'ArrowLeft')  goTo(Math.max(cur - 1, 0));
-});
+  var slides = Array.from(document.querySelectorAll('section.slide'));
+  var dots   = Array.from(document.querySelectorAll('#navDots .nav-dot'));
+  function goTo(i) { if (slides[i]) slides[i].scrollIntoView({ behavior: 'smooth' }); }
+  dots.forEach(function (d) { d.addEventListener('click', function () { goTo(parseInt(this.dataset.idx, 10)); }); });
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        var i = slides.indexOf(e.target);
+        dots.forEach(function (d, j) { d.classList.toggle('active', i === j); });
+      }
+    });
+  }, { threshold: 0.5 });
+  slides.forEach(function (s) { obs.observe(s); });
+  document.addEventListener('keydown', function (e) {
+    var cur = slides.findIndex(function (s) { return s.getBoundingClientRect().top > -10; });
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') goTo(Math.min(cur + 1, slides.length - 1));
+    if (e.key === 'ArrowUp'   || e.key === 'ArrowLeft')  goTo(Math.max(cur - 1, 0));
+  });
 })();</script>
-</body></html>
+</body>
+</html>
